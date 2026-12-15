@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-voxelforge-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiVoxelforge",
+  "ontologySha256": "7474e18dcf67443efc3645280a58c8a52ba4e0d6314310effaba6653404f54fa",
+  "ontologyMetadataSha256": "c3834e495341f41c3da9dfc4d8dcaa54d5403808d9235f0519afc5659c5b8027",
+  "sdkTreeSha256": "6fbad1a21e8db713773fd19b70f919d24f1957cfc180ed9f5774881352391854",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "924b177eab74cce347c38ed15d75f398c16a6c7024048e2c48635ab3726d11c7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fe6ad9d72fbecab3c024d934a2707e8f79089b228551a92e2f328cb8ea72289c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "edc11afc7d0db55074bc15a14d2b927dd7e3c77a54f2e176fcd25dbaaf2ee9c9"
+    },
+    {
+      "path": "sdk/ontology/actions/enrollActorIdentity.ts",
+      "sha256": "8ec3f092b2de6b727148df1b043057c23b5c54ca7cdaaf4bfc2026062a5ee101"
+    },
+    {
+      "path": "sdk/ontology/actions/joinVoxelNetwork.ts",
+      "sha256": "a08b56ab105f1eccfe798d825255748c372dab59054236fe118b7ce8974958de"
+    },
+    {
+      "path": "sdk/ontology/actions/publishArtifactRecord.ts",
+      "sha256": "08622421641119d3dfc35c40c156918d7518abf9c4219a273ac2626314d8426a"
+    },
+    {
+      "path": "sdk/ontology/actions/registerVoxelMesh.ts",
+      "sha256": "83d920a15617013b2d0dd8a0af1897ac9abd44c9988b4a4e24405774a08f4915"
+    },
+    {
+      "path": "sdk/ontology/actions/runContractSuite.ts",
+      "sha256": "ea8c603815a0b843f03a0905ac91bf472fc86762ffed7d1e4fc7593e12497740"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerRenderPipeline.ts",
+      "sha256": "d61ab5f008ea93d5ac3dbe60b0f3c63d7288cd507302615f826f1adae20aa5ea"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "62972ccaa8d9e1dc85d21577df20bec66a4ed9b8b037a723ef92a93c53e28665"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7509ccfd27a66c57555b355dd7adba07c8d440a7644e26b809d09f09e4c9f515"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorIdentity.ts",
+      "sha256": "561ba36f897f7d918006cd1ef86842a8bd080a22de597923105336e513538de1"
+    },
+    {
+      "path": "sdk/ontology/objects/ContractTestSuite.ts",
+      "sha256": "3562a6a858db52de45507ee4b3e08655270e780cb207b5aee529d464114397ae"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicationRecord.ts",
+      "sha256": "a16fb4dcb4e6c58c80bd56ebe2ec9e3aecd2fb8d5797f6b5482e05da350140e1"
+    },
+    {
+      "path": "sdk/ontology/objects/RenderPipeline.ts",
+      "sha256": "ff7e79b22da4de98e3f4c64fba10638fef2ff09024e26d5329bbb8b714da5912"
+    },
+    {
+      "path": "sdk/ontology/objects/VoxelMesh.ts",
+      "sha256": "31c93b2fbabf8393f50a61a0ac7c3922bf3f8410fbc80335e7658ac5800a24b0"
+    },
+    {
+      "path": "sdk/ontology/objects/VoxelNode.ts",
+      "sha256": "140ba6b215e2ca6673f4a092b0491091893284701db77c7121779adbd044e318"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
