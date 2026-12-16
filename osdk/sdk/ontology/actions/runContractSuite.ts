@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runContractSuite {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    allPassed: {
+      displayName: 'AllPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +53,29 @@ export namespace runContractSuite {
       nullable: false;
       type: 'string';
     };
-    isBlocking: {
-      displayName: 'IsBlocking';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastRunAt: {
-      displayName: 'LastRunAt';
+    lastRunTimestamp: {
+      displayName: 'LastRunTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     passRate: {
       displayName: 'PassRate';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     suiteName: {
       displayName: 'SuiteName';
@@ -86,9 +104,13 @@ export namespace runContractSuite {
   };
 
   /**
-   * Executes a Kotoba contract test suite against the current state of voxel meshes and updates the pass rate.
+   * Executes all contract tests in the suite against the current pipeline state, updating pass rate and all-passed flag.
    */
   export interface Params {
+    readonly allPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,11 +121,13 @@ export namespace runContractSuite {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastRunTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly passRate: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly suiteName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace runContractSuite {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes a Kotoba contract test suite against the current state of voxel meshes and updates the pass rate.
+     * Executes all contract tests in the suite against the current pipeline state, updating pass rate and all-passed flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runContractSuite.Params,
@@ -132,20 +156,23 @@ export namespace runContractSuite {
 }
 
 /**
- * Executes a Kotoba contract test suite against the current state of voxel meshes and updates the pass rate.
+ * Executes all contract tests in the suite against the current pipeline state, updating pass rate and all-passed flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [allPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} passRate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} suiteName
  * @param {ActionParam.PrimitiveType<"integer">} testCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace runContractSuite {
 export interface runContractSuite extends ActionDefinition<runContractSuite.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runContractSuite';
-    description: 'Executes a Kotoba contract test suite against the current state of voxel meshes and updates the pass rate.';
+    description: 'Executes all contract tests in the suite against the current pipeline state, updating pass rate and all-passed flag.';
     displayName: 'Run Contract Suite';
     modifiedEntities: {
       ContractTestSuite: {

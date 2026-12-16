@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PublicationRecord } from './PublicationRecord.js';
+import type { VoxelMesh } from './VoxelMesh.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,39 @@ import type {
 
 export namespace VoxelNode {
   export type PropertyKeys =
+    | 'active'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnline'
-    | 'joinedAt'
-    | 'nodeAddress'
+    | 'ipnsKey'
+    | 'joinTimestamp'
+    | 'nodeCid'
     | 'nodeName'
-    | 'storageCapacity'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostedPublications: PublicationRecord.ObjectSet;
+    readonly hostedMeshes: VoxelMesh.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Active'
+     */
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +83,21 @@ export namespace VoxelNode {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnline'
+     *   display name: 'IpnsKey'
      */
-    readonly isOnline: $PropType['boolean'] | undefined;
+    readonly ipnsKey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JoinedAt'
+     *   display name: 'JoinTimestamp'
      */
-    readonly joinedAt: $PropType['timestamp'] | undefined;
+    readonly joinTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeAddress'
+     *   display name: 'NodeCid'
      */
-    readonly nodeAddress: $PropType['string'] | undefined;
+    readonly nodeCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +107,15 @@ export namespace VoxelNode {
     /**
      *   property status: active
      *
-     *   display name: 'StorageCapacity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly storageCapacity: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface VoxelNode extends $ObjectTypeDefinition {
     strictProps: VoxelNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VoxelNode';
-    description: 'A distributed IPFS node participating in the Voxelforge publication network.';
+    description: 'A node in the Voxelforge IPFS/IPNS network that stores and serves voxel content.';
     displayName: 'Voxel Node';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface VoxelNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostedPublications: $ObjectMetadata.Link<PublicationRecord, true>;
+      hostedMeshes: $ObjectMetadata.Link<VoxelMesh, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Active'
+       */
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +224,21 @@ export interface VoxelNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnline'
+       *   display name: 'IpnsKey'
        */
-      isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ipnsKey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JoinedAt'
+       *   display name: 'JoinTimestamp'
        */
-      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      joinTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeAddress'
+       *   display name: 'NodeCid'
        */
-      nodeAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +248,15 @@ export interface VoxelNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StorageCapacity'
+       *   display name: 'OntologyVerificationState'
        */
-      storageCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

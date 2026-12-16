@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace triggerRenderPipeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completed: {
+      displayName: 'Completed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,35 +47,41 @@ export namespace triggerRenderPipeline {
       nullable: false;
       type: 'string';
     };
-    frameworkTag: {
-      displayName: 'FrameworkTag';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isEnabled: {
-      displayName: 'IsEnabled';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastRunAt: {
-      displayName: 'LastRunAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    pipelineName: {
-      displayName: 'PipelineName';
+    outputCid: {
+      displayName: 'OutputCid';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    pipelineVersion: {
+      displayName: 'PipelineVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    triggerTimestamp: {
+      displayName: 'TriggerTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,18 +95,16 @@ export namespace triggerRenderPipeline {
       nullable: false;
       type: 'string';
     };
-    workerVersion: {
-      displayName: 'WorkerVersion';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Initiates execution of a render pipeline, updating the lastRunAt timestamp and processing associated voxel meshes.
+   * Initiates a render pipeline run against a registered voxel mesh, respecting the governed execution mode.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completed?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,27 +113,27 @@ export namespace triggerRenderPipeline {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly frameworkTag: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly outputCid: ActionParam.PrimitiveType<'string'>;
 
-    readonly pipelineName: ActionParam.PrimitiveType<'string'>;
+    readonly pipelineVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly triggerTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly workerVersion: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates execution of a render pipeline, updating the lastRunAt timestamp and processing associated voxel meshes.
+     * Initiates a render pipeline run against a registered voxel mesh, respecting the governed execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: triggerRenderPipeline.Params,
@@ -132,29 +148,31 @@ export namespace triggerRenderPipeline {
 }
 
 /**
- * Initiates execution of a render pipeline, updating the lastRunAt timestamp and processing associated voxel meshes.
+ * Initiates a render pipeline run against a registered voxel mesh, respecting the governed execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [completed]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} frameworkTag
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
- * @param {ActionParam.PrimitiveType<"string">} pipelineName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} outputCid
+ * @param {ActionParam.PrimitiveType<"string">} pipelineVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} triggerTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} workerVersion
  */
 export interface triggerRenderPipeline extends ActionDefinition<triggerRenderPipeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'triggerRenderPipeline';
-    description: 'Initiates execution of a render pipeline, updating the lastRunAt timestamp and processing associated voxel meshes.';
+    description: 'Initiates a render pipeline run against a registered voxel mesh, respecting the governed execution mode.';
     displayName: 'Trigger Render Pipeline';
     modifiedEntities: {
       RenderPipeline: {

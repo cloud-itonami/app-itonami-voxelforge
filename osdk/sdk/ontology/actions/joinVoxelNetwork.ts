@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace joinVoxelNetwork {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    active: {
+      displayName: 'Active';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,20 +53,20 @@ export namespace joinVoxelNetwork {
       nullable: false;
       type: 'string';
     };
-    isOnline: {
-      displayName: 'IsOnline';
+    ipnsKey: {
+      displayName: 'IpnsKey';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
-    joinedAt: {
-      displayName: 'JoinedAt';
+    joinTimestamp: {
+      displayName: 'JoinTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    nodeAddress: {
-      displayName: 'NodeAddress';
+    nodeCid: {
+      displayName: 'NodeCid';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,11 +77,17 @@ export namespace joinVoxelNetwork {
       nullable: false;
       type: 'string';
     };
-    storageCapacity: {
-      displayName: 'StorageCapacity';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,13 @@ export namespace joinVoxelNetwork {
   };
 
   /**
-   * Adds a new IPFS node to the Voxelforge distributed publication network with capacity and address metadata.
+   * Admits a new node into the Voxelforge IPFS/IPNS network, assigning an IPNS key and activation status.
    */
   export interface Params {
+    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +121,17 @@ export namespace joinVoxelNetwork {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOnline?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ipnsKey: ActionParam.PrimitiveType<'string'>;
 
-    readonly joinedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly joinTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly nodeAddress: ActionParam.PrimitiveType<'string'>;
+    readonly nodeCid: ActionParam.PrimitiveType<'string'>;
 
     readonly nodeName: ActionParam.PrimitiveType<'string'>;
 
-    readonly storageCapacity: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace joinVoxelNetwork {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Adds a new IPFS node to the Voxelforge distributed publication network with capacity and address metadata.
+     * Admits a new node into the Voxelforge IPFS/IPNS network, assigning an IPNS key and activation status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: joinVoxelNetwork.Params,
@@ -132,29 +156,32 @@ export namespace joinVoxelNetwork {
 }
 
 /**
- * Adds a new IPFS node to the Voxelforge distributed publication network with capacity and address metadata.
+ * Admits a new node into the Voxelforge IPFS/IPNS network, assigning an IPNS key and activation status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [active]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOnline]
- * @param {ActionParam.PrimitiveType<"timestamp">} [joinedAt]
- * @param {ActionParam.PrimitiveType<"string">} nodeAddress
+ * @param {ActionParam.PrimitiveType<"string">} ipnsKey
+ * @param {ActionParam.PrimitiveType<"timestamp">} [joinTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} nodeCid
  * @param {ActionParam.PrimitiveType<"string">} nodeName
- * @param {ActionParam.PrimitiveType<"integer">} storageCapacity
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface joinVoxelNetwork extends ActionDefinition<joinVoxelNetwork.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'joinVoxelNetwork';
-    description: 'Adds a new IPFS node to the Voxelforge distributed publication network with capacity and address metadata.';
+    description: 'Admits a new node into the Voxelforge IPFS/IPNS network, assigning an IPNS key and activation status.';
     displayName: 'Join Voxel Network';
     modifiedEntities: {
       VoxelNode: {

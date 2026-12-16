@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ActorIdentity } from './ActorIdentity.js';
+import type { VoxelNode } from './VoxelNode.js';
 import type { RenderPipeline } from './RenderPipeline.js';
-import type { ContractTestSuite } from './ContractTestSuite.js';
+import type { PublicationRecord } from './PublicationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,20 +21,27 @@ import type {
 export namespace VoxelMesh {
   export type PropertyKeys =
     | 'boundingVolume'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'meshName'
+    | 'ipnsPath'
+    | 'meshCid'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'renderReady'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'voxelCount';
 
   export interface Links {
-    readonly renderedMeshes: RenderPipeline.ObjectSet;
-    readonly validatingSuite: $SingleLinkAccessor<ContractTestSuite>;
+    readonly hostingNode: $SingleLinkAccessor<VoxelNode>;
+    readonly ownedMeshes: ActorIdentity.ObjectSet;
+    readonly sourceMesh: $SingleLinkAccessor<RenderPipeline>;
+    readonly sourceMeshRef4: $SingleLinkAccessor<PublicationRecord>;
   }
 
   export interface Props {
@@ -42,6 +51,12 @@ export namespace VoxelMesh {
      *   display name: 'BoundingVolume'
      */
     readonly boundingVolume: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +90,39 @@ export namespace VoxelMesh {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IpnsPath'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ipnsPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeshName'
+     *   display name: 'MeshCid'
      */
-    readonly meshName: $PropType['string'] | undefined;
+    readonly meshCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderReady'
+     */
+    readonly renderReady: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +171,7 @@ export interface VoxelMesh extends $ObjectTypeDefinition {
     strictProps: VoxelMesh.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VoxelMesh';
-    description: 'A three-dimensional voxel mesh artifact produced or consumed by the Voxelforge rendering pipeline.';
+    description: 'A registered 3D voxel mesh artifact within the Voxelforge network, tracked by CID and IPNS path.';
     displayName: 'Voxel Mesh';
     icon: {
       type: 'blueprint';
@@ -141,14 +180,16 @@ export interface VoxelMesh extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      renderedMeshes: $ObjectMetadata.Link<RenderPipeline, true>;
-      validatingSuite: $ObjectMetadata.Link<ContractTestSuite, false>;
+      hostingNode: $ObjectMetadata.Link<VoxelNode, false>;
+      ownedMeshes: $ObjectMetadata.Link<ActorIdentity, true>;
+      sourceMesh: $ObjectMetadata.Link<RenderPipeline, false>;
+      sourceMeshRef4: $ObjectMetadata.Link<PublicationRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,6 +201,12 @@ export interface VoxelMesh extends $ObjectTypeDefinition {
        *   display name: 'BoundingVolume'
        */
       boundingVolume: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +240,39 @@ export interface VoxelMesh extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IpnsPath'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ipnsPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeshName'
+       *   display name: 'MeshCid'
        */
-      meshName: $PropertyDef<'string', 'nullable', 'single'>;
+      meshCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderReady'
+       */
+      renderReady: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
