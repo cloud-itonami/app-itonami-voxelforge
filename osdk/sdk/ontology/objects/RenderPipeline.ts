@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VoxelMesh } from './VoxelMesh.js';
-import type { PublicationRecord } from './PublicationRecord.js';
+import type { ContractTestSuite } from './ContractTestSuite.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,39 @@ import type {
 
 export namespace RenderPipeline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completed'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frameworkTag'
     | 'governanceStatus'
-    | 'isEnabled'
-    | 'lastRunAt'
-    | 'pipelineName'
+    | 'ontologyVerificationState'
+    | 'outputCid'
+    | 'pipelineVersion'
+    | 'repositoryAnchorId'
+    | 'triggerTimestamp'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workerVersion';
+    | 'validationDigest';
 
   export interface Links {
-    readonly publicationRecords: PublicationRecord.ObjectSet;
-    readonly renderingPipeline: $SingleLinkAccessor<VoxelMesh>;
+    readonly processedMeshes: VoxelMesh.ObjectSet;
+    readonly validatingSuite: $SingleLinkAccessor<ContractTestSuite>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Completed'
+     */
+    readonly completed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -64,33 +78,39 @@ export namespace RenderPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'FrameworkTag'
-     */
-    readonly frameworkTag: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEnabled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEnabled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'OutputCid'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly outputCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipelineName'
+     *   display name: 'PipelineVersion'
      */
-    readonly pipelineName: $PropType['string'] | undefined;
+    readonly pipelineVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriggerTimestamp'
+     */
+    readonly triggerTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +123,6 @@ export namespace RenderPipeline {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkerVersion'
-     */
-    readonly workerVersion: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +153,7 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
     strictProps: RenderPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RenderPipeline';
-    description: 'A configured rendering pipeline that transforms voxel meshes into published artifacts via the Voxelforge worker edge.';
+    description: 'A configured rendering pipeline that processes voxel meshes into publication-ready artifacts.';
     displayName: 'Render Pipeline';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,31 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      publicationRecords: $ObjectMetadata.Link<PublicationRecord, true>;
-      renderingPipeline: $ObjectMetadata.Link<VoxelMesh, false>;
+      processedMeshes: $ObjectMetadata.Link<VoxelMesh, true>;
+      validatingSuite: $ObjectMetadata.Link<ContractTestSuite, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Completed'
+       */
+      completed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,33 +214,39 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrameworkTag'
-       */
-      frameworkTag: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEnabled'
+       *   display name: 'OntologyVerificationState'
        */
-      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'OutputCid'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      outputCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineName'
+       *   display name: 'PipelineVersion'
        */
-      pipelineName: $PropertyDef<'string', 'nullable', 'single'>;
+      pipelineVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriggerTimestamp'
+       */
+      triggerTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +259,6 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkerVersion'
-       */
-      workerVersion: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.RenderPipeline';
     status: 'ACTIVE';

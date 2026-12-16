@@ -14,8 +14,14 @@ export namespace registerVoxelMesh {
     boundingVolume: {
       displayName: 'BoundingVolume';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,16 +53,40 @@ export namespace registerVoxelMesh {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ipnsPath: {
+      displayName: 'IpnsPath';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    meshCid: {
+      displayName: 'MeshCid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    renderReady: {
+      displayName: 'RenderReady';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    meshName: {
-      displayName: 'MeshName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +110,12 @@ export namespace registerVoxelMesh {
   };
 
   /**
-   * Registers a new voxel mesh artifact into the Voxelforge ontology with initial metadata and activation status.
+   * Registers a new voxel mesh artifact on the network, computing its CID and initial render-readiness status.
    */
   export interface Params {
-    readonly boundingVolume: ActionParam.PrimitiveType<'double'>;
+    readonly boundingVolume?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,9 +127,17 @@ export namespace registerVoxelMesh {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ipnsPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly meshName: ActionParam.PrimitiveType<'string'>;
+    readonly meshCid: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly renderReady?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace registerVoxelMesh {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new voxel mesh artifact into the Voxelforge ontology with initial metadata and activation status.
+     * Registers a new voxel mesh artifact on the network, computing its CID and initial render-readiness status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerVoxelMesh.Params,
@@ -124,20 +164,25 @@ export namespace registerVoxelMesh {
 }
 
 /**
- * Registers a new voxel mesh artifact into the Voxelforge ontology with initial metadata and activation status.
+ * Registers a new voxel mesh artifact on the network, computing its CID and initial render-readiness status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} boundingVolume
+ * @param {ActionParam.PrimitiveType<"double">} [boundingVolume]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} meshName
+ * @param {ActionParam.PrimitiveType<"string">} ipnsPath
+ * @param {ActionParam.PrimitiveType<"string">} meshCid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} [renderReady]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"integer">} voxelCount
@@ -145,7 +190,7 @@ export namespace registerVoxelMesh {
 export interface registerVoxelMesh extends ActionDefinition<registerVoxelMesh.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerVoxelMesh';
-    description: 'Registers a new voxel mesh artifact into the Voxelforge ontology with initial metadata and activation status.';
+    description: 'Registers a new voxel mesh artifact on the network, computing its CID and initial render-readiness status.';
     displayName: 'Register Voxel Mesh';
     modifiedEntities: {
       VoxelMesh: {

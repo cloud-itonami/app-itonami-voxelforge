@@ -14,6 +14,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ActorIdentity,
   ContractTestSuite,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PublicationRecord,
   RenderPipeline,
   VoxelMesh,

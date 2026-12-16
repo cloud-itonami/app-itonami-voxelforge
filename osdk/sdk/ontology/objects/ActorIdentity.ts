@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PublicationRecord } from './PublicationRecord.js';
+import type { VoxelMesh } from './VoxelMesh.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +19,33 @@ import type {
 
 export namespace ActorIdentity {
   export type PropertyKeys =
-    | 'actorDid'
-    | 'authnUrl'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'did'
     | 'egressPermitted'
+    | 'enrollmentTimestamp'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTrusted'
-    | 'pdsUrl'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'pdsEndpoint'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly owningActor: $SingleLinkAccessor<PublicationRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly ownerActor: $SingleLinkAccessor<VoxelMesh>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AuthnUrl'
-     */
-    readonly authnUrl: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +55,21 @@ export namespace ActorIdentity {
     /**
      *   property status: active
      *
+     *   display name: 'Did'
+     */
+    readonly did: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnrollmentTimestamp'
+     */
+    readonly enrollmentTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +91,21 @@ export namespace ActorIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'IsTrusted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isTrusted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PdsUrl'
+     *   display name: 'PdsEndpoint'
      */
-    readonly pdsUrl: $PropType['string'] | undefined;
+    readonly pdsEndpoint: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +148,7 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
     strictProps: ActorIdentity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorIdentity';
-    description: 'An ATProto actor identity (DID) associated with a Voxelforge publication or rendering authority.';
+    description: 'A registered participant in the Voxelforge network, identified by a DID (Decentralized Identifier) and associated with a PDS (Personal Data Store) endpoint.';
     displayName: 'Actor Identity';
     icon: {
       type: 'blueprint';
@@ -146,13 +157,15 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      owningActor: $ObjectMetadata.Link<PublicationRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      ownerActor: $ObjectMetadata.Link<VoxelMesh, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +174,9 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDid'
+       *   display name: 'CanonicalTargetId'
        */
-      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AuthnUrl'
-       */
-      authnUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +186,21 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Did'
+       */
+      did: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnrollmentTimestamp'
+       */
+      enrollmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +222,21 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTrusted'
+       *   display name: 'OntologyVerificationState'
        */
-      isTrusted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PdsUrl'
+       *   display name: 'PdsEndpoint'
        */
-      pdsUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      pdsEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "enroll-actor-identity": {
       "apiName": "enroll-actor-identity",
-      "description": "Registers a new ATProto actor identity (DID) with associated PDS and authentication endpoints.",
+      "description": "Registers a new actor into the Voxelforge network by assigning a DID, PDS endpoint, and initial egress posture.",
       "displayName": "Enroll Actor Identity",
       "operations": [
         {
@@ -11,22 +11,13 @@
         }
       ],
       "parameters": {
-        "actorDid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorDid",
-          "required": true,
-          "typeClasses": []
-        },
-        "authnUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AuthnUrl",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -38,12 +29,30 @@
           "required": true,
           "typeClasses": []
         },
+        "did": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Did",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enrollmentTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EnrollmentTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -118,30 +127,30 @@
             }
           }
         },
-        "isTrusted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsTrusted",
-          "required": false,
-          "typeClasses": []
-        },
-        "pdsUrl": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PdsUrl",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pdsEndpoint": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PdsEndpoint",
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RegisteredAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +178,7 @@
     },
     "join-voxel-network": {
       "apiName": "join-voxel-network",
-      "description": "Adds a new IPFS node to the Voxelforge distributed publication network with capacity and address metadata.",
+      "description": "Admits a new node into the Voxelforge IPFS/IPNS network, assigning an IPNS key and activation status.",
       "displayName": "Join Voxel Network",
       "operations": [
         {
@@ -178,6 +187,24 @@
         }
       ],
       "parameters": {
+        "active": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Active",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -193,182 +220,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isOnline": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsOnline",
-          "required": false,
-          "typeClasses": []
-        },
-        "joinedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "JoinedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "nodeAddress": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeAddress",
-          "required": true,
-          "typeClasses": []
-        },
-        "nodeName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeName",
-          "required": true,
-          "typeClasses": []
-        },
-        "storageCapacity": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "StorageCapacity",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.join-voxel-network",
-      "status": "ACTIVE"
-    },
-    "publish-artifact-record": {
-      "apiName": "publish-artifact-record",
-      "description": "Creates or updates a publication record with IPFS CID, IPNS key, and embed URL for a rendered artifact.",
-      "displayName": "Publish Artifact Record",
-      "operations": [
-        {
-          "objectTypeApiName": "PublicationRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "embedUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmbedUrl",
           "required": true,
           "typeClasses": []
         },
@@ -452,31 +303,49 @@
           "required": true,
           "typeClasses": []
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "publishedAt": {
+        "joinTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublishedAt",
+          "displayName": "JoinTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "siteCid": {
+        "nodeCid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SiteCid",
+          "displayName": "NodeCid",
           "required": true,
+          "typeClasses": []
+        },
+        "nodeName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NodeName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -498,27 +367,27 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.publish-artifact-record",
+      "rid": "ri.action.join-voxel-network",
       "status": "ACTIVE"
     },
-    "register-voxel-mesh": {
-      "apiName": "register-voxel-mesh",
-      "description": "Registers a new voxel mesh artifact into the Voxelforge ontology with initial metadata and activation status.",
-      "displayName": "Register Voxel Mesh",
+    "publish-artifact-record": {
+      "apiName": "publish-artifact-record",
+      "description": "Creates an immutable publication record binding a mesh CID to an IPNS path and the set of publishing nodes.",
+      "displayName": "Publish Artifact Record",
       "operations": [
         {
-          "objectTypeApiName": "VoxelMesh",
+          "objectTypeApiName": "PublicationRecord",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "boundingVolume": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BoundingVolume",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -610,22 +479,261 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "meshName": {
+        "ipnsKey": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeshName",
+          "displayName": "IpnsKey",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishingNodes": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublishingNodes",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "siteCid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SiteCid",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Verified",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.publish-artifact-record",
+      "status": "ACTIVE"
+    },
+    "register-voxel-mesh": {
+      "apiName": "register-voxel-mesh",
+      "description": "Registers a new voxel mesh artifact on the network, computing its CID and initial render-readiness status.",
+      "displayName": "Register Voxel Mesh",
+      "operations": [
+        {
+          "objectTypeApiName": "VoxelMesh",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "boundingVolume": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BoundingVolume",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ipnsPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IpnsPath",
+          "required": true,
+          "typeClasses": []
+        },
+        "meshCid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MeshCid",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderReady": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RenderReady",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +769,7 @@
     },
     "run-contract-suite": {
       "apiName": "run-contract-suite",
-      "description": "Executes a Kotoba contract test suite against the current state of voxel meshes and updates the pass rate.",
+      "description": "Executes all contract tests in the suite against the current pipeline state, updating pass rate and all-passed flag.",
       "displayName": "Run Contract Suite",
       "operations": [
         {
@@ -670,6 +778,24 @@
         }
       ],
       "parameters": {
+        "allPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AllPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -759,21 +885,21 @@
             }
           }
         },
-        "isBlocking": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsBlocking",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastRunAt": {
+        "lastRunTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastRunAt",
+          "displayName": "LastRunTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -784,6 +910,15 @@
           "description": "",
           "displayName": "PassRate",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "suiteName": {
@@ -828,7 +963,7 @@
     },
     "trigger-render-pipeline": {
       "apiName": "trigger-render-pipeline",
-      "description": "Initiates execution of a render pipeline, updating the lastRunAt timestamp and processing associated voxel meshes.",
+      "description": "Initiates a render pipeline run against a registered voxel mesh, respecting the governed execution mode.",
       "displayName": "Trigger Render Pipeline",
       "operations": [
         {
@@ -837,6 +972,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Completed",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -891,15 +1044,6 @@
             }
           }
         },
-        "frameworkTag": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FrameworkTag",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -935,30 +1079,48 @@
             }
           }
         },
-        "isEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEnabled",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastRunAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastRunAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "pipelineName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PipelineName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outputCid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutputCid",
+          "required": true,
+          "typeClasses": []
+        },
+        "pipelineVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PipelineVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "triggerTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TriggerTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -979,15 +1141,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "workerVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkerVersion",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.trigger-render-pipeline",
@@ -996,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-voxelforge under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorIdentity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,12 +1260,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "owningActor",
+          "apiName": "ownerActor",
           "cardinality": "ONE",
-          "displayName": "owningActor",
+          "displayName": "ownerActor",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PublicationRecord.publication-owned-by.ActorIdentity",
-          "objectTypeApiName": "PublicationRecord",
+          "linkTypeRid": "ri.VoxelMesh.mesh-owned-by-actor.ActorIdentity",
+          "objectTypeApiName": "VoxelMesh",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.voxelforge-ontology-to-repository-anchor.ActorIdentity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.voxelforge-ontology-to-canonical-parent.ActorIdentity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1128,7 +1291,7 @@
         "aliases": [],
         "apiName": "ActorIdentity",
         "datasources": [],
-        "description": "An ATProto actor identity (DID) associated with a Voxelforge publication or rendering authority.",
+        "description": "A registered participant in the Voxelforge network, identified by a DID (Decentralized Identifier) and associated with a PDS (Personal Data Store) endpoint.",
         "displayName": "Actor Identity",
         "icon": {
           "color": "#2D72D2",
@@ -1138,24 +1301,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorDid",
-            "rid": "ri.ActorIdentity.actorDid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "authnUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AuthnUrl",
-            "rid": "ri.ActorIdentity.authnUrl",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorIdentity.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1174,12 +1325,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "did": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Did",
+            "rid": "ri.ActorIdentity.did",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ActorIdentity.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enrollmentTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnrollmentTimestamp",
+            "rid": "ri.ActorIdentity.enrollmentTimestamp",
             "status": {
               "type": "active"
             },
@@ -1222,36 +1397,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTrusted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsTrusted",
-            "rid": "ri.ActorIdentity.isTrusted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pdsUrl": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PdsUrl",
-            "rid": "ri.ActorIdentity.pdsUrl",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorIdentity.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "pdsEndpoint": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.ActorIdentity.registeredAt",
+            "displayName": "PdsEndpoint",
+            "rid": "ri.ActorIdentity.pdsEndpoint",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorIdentity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1292,7 +1467,7 @@
     "ContractTestSuite": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1301,11 +1476,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "validatedMeshes",
+          "apiName": "validatedPipelines",
           "cardinality": "MANY",
-          "displayName": "validatedMeshes",
-          "linkTypeRid": "ri.ContractTestSuite.suite-validates-mesh.VoxelMesh",
-          "objectTypeApiName": "VoxelMesh",
+          "displayName": "validatedPipelines",
+          "linkTypeRid": "ri.ContractTestSuite.suite-validates-pipeline.RenderPipeline",
+          "objectTypeApiName": "RenderPipeline",
           "status": "ACTIVE"
         }
       ],
@@ -1313,7 +1488,7 @@
         "aliases": [],
         "apiName": "ContractTestSuite",
         "datasources": [],
-        "description": "A Kotoba-based contract test suite validating the integrity and invariants of Voxelforge artifacts.",
+        "description": "A suite of contract tests that validate Voxelforge artifacts against governance rules before publication.",
         "displayName": "Contract Test Suite",
         "icon": {
           "color": "#2D72D2",
@@ -1323,6 +1498,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "allPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AllPassed",
+            "rid": "ri.ContractTestSuite.allPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContractTestSuite.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1383,24 +1582,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlocking": {
+          "lastRunTimestamp": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsBlocking",
-            "rid": "ri.ContractTestSuite.isBlocking",
+            "displayName": "LastRunTimestamp",
+            "rid": "ri.ContractTestSuite.lastRunTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRunAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastRunAt",
-            "rid": "ri.ContractTestSuite.lastRunAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContractTestSuite.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1413,6 +1612,18 @@
             },
             "displayName": "PassRate",
             "rid": "ri.ContractTestSuite.passRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContractTestSuite.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1477,7 +1688,7 @@
     "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1486,29 +1697,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "publishingPipeline",
-          "cardinality": "ONE",
-          "displayName": "publishingPipeline",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RenderPipeline.pipeline-publishes.PublicationRecord",
-          "objectTypeApiName": "RenderPipeline",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "ownedPublications",
+          "apiName": "boundMeshes",
           "cardinality": "MANY",
-          "displayName": "ownedPublications",
-          "linkTypeRid": "ri.PublicationRecord.publication-owned-by.ActorIdentity",
-          "objectTypeApiName": "ActorIdentity",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "hostingNode",
-          "cardinality": "ONE",
-          "displayName": "hostingNode",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VoxelNode.node-hosts-publication.PublicationRecord",
-          "objectTypeApiName": "VoxelNode",
+          "displayName": "boundMeshes",
+          "linkTypeRid": "ri.PublicationRecord.publication-binds-mesh.VoxelMesh",
+          "objectTypeApiName": "VoxelMesh",
           "status": "ACTIVE"
         }
       ],
@@ -1516,7 +1709,7 @@
         "aliases": [],
         "apiName": "PublicationRecord",
         "datasources": [],
-        "description": "An IPFS/IPNS publication record tracking the content-addressed storage and distribution of a Voxelforge artifact.",
+        "description": "An immutable record of a published artifact on the Voxelforge network, binding CID, IPNS path, and publishing nodes.",
         "displayName": "Publication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1526,6 +1719,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1544,18 +1749,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PublicationRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "embedUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EmbedUrl",
-            "rid": "ri.PublicationRecord.embedUrl",
             "status": {
               "type": "active"
             },
@@ -1610,24 +1803,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.PublicationRecord.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "publishTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.PublicationRecord.publishedAt",
+            "displayName": "PublishTimestamp",
+            "rid": "ri.PublicationRecord.publishTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishingNodes": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublishingNodes",
+            "rid": "ri.PublicationRecord.publishingNodes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1669,6 +1886,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Verified",
+            "rid": "ri.PublicationRecord.verified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PublicationRecord",
@@ -1680,7 +1909,7 @@
     "RenderPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1689,20 +1918,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "renderingPipeline",
-          "cardinality": "ONE",
-          "displayName": "renderingPipeline",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VoxelMesh.mesh-rendered-by.RenderPipeline",
+          "apiName": "processedMeshes",
+          "cardinality": "MANY",
+          "displayName": "processedMeshes",
+          "linkTypeRid": "ri.RenderPipeline.pipeline-processes-mesh.VoxelMesh",
           "objectTypeApiName": "VoxelMesh",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publicationRecords",
-          "cardinality": "MANY",
-          "displayName": "publicationRecords",
-          "linkTypeRid": "ri.RenderPipeline.pipeline-publishes.PublicationRecord",
-          "objectTypeApiName": "PublicationRecord",
+          "apiName": "validatingSuite",
+          "cardinality": "ONE",
+          "displayName": "validatingSuite",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ContractTestSuite.suite-validates-pipeline.RenderPipeline",
+          "objectTypeApiName": "ContractTestSuite",
           "status": "ACTIVE"
         }
       ],
@@ -1710,7 +1939,7 @@
         "aliases": [],
         "apiName": "RenderPipeline",
         "datasources": [],
-        "description": "A configured rendering pipeline that transforms voxel meshes into published artifacts via the Voxelforge worker edge.",
+        "description": "A configured rendering pipeline that processes voxel meshes into publication-ready artifacts.",
         "displayName": "Render Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1720,6 +1949,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenderPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Completed",
+            "rid": "ri.RenderPipeline.completed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1768,18 +2021,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frameworkTag": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FrameworkTag",
-            "rid": "ri.RenderPipeline.frameworkTag",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1792,36 +2033,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsEnabled",
-            "rid": "ri.RenderPipeline.isEnabled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastRunAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastRunAt",
-            "rid": "ri.RenderPipeline.lastRunAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pipelineName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PipelineName",
-            "rid": "ri.RenderPipeline.pipelineName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenderPipeline.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outputCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OutputCid",
+            "rid": "ri.RenderPipeline.outputCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pipelineVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PipelineVersion",
+            "rid": "ri.RenderPipeline.pipelineVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenderPipeline.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triggerTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TriggerTimestamp",
+            "rid": "ri.RenderPipeline.triggerTimestamp",
             "status": {
               "type": "active"
             },
@@ -1851,18 +2116,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workerVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkerVersion",
-            "rid": "ri.RenderPipeline.workerVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RenderPipeline",
@@ -1874,7 +2127,7 @@
     "VoxelMesh": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1883,20 +2136,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "renderedMeshes",
+          "apiName": "ownedMeshes",
           "cardinality": "MANY",
-          "displayName": "renderedMeshes",
-          "linkTypeRid": "ri.VoxelMesh.mesh-rendered-by.RenderPipeline",
+          "displayName": "ownedMeshes",
+          "linkTypeRid": "ri.VoxelMesh.mesh-owned-by-actor.ActorIdentity",
+          "objectTypeApiName": "ActorIdentity",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "hostingNode",
+          "cardinality": "ONE",
+          "displayName": "hostingNode",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VoxelNode.node-hosts-mesh.VoxelMesh",
+          "objectTypeApiName": "VoxelNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceMesh",
+          "cardinality": "ONE",
+          "displayName": "sourceMesh",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RenderPipeline.pipeline-processes-mesh.VoxelMesh",
           "objectTypeApiName": "RenderPipeline",
           "status": "ACTIVE"
         },
         {
-          "apiName": "validatingSuite",
+          "apiName": "sourceMeshRef4",
           "cardinality": "ONE",
-          "displayName": "validatingSuite",
+          "displayName": "sourceMeshRef4",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ContractTestSuite.suite-validates-mesh.VoxelMesh",
-          "objectTypeApiName": "ContractTestSuite",
+          "linkTypeRid": "ri.PublicationRecord.publication-binds-mesh.VoxelMesh",
+          "objectTypeApiName": "PublicationRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1904,7 +2175,7 @@
         "aliases": [],
         "apiName": "VoxelMesh",
         "datasources": [],
-        "description": "A three-dimensional voxel mesh artifact produced or consumed by the Voxelforge rendering pipeline.",
+        "description": "A registered 3D voxel mesh artifact within the Voxelforge network, tracked by CID and IPNS path.",
         "displayName": "Voxel Mesh",
         "icon": {
           "color": "#2D72D2",
@@ -1920,6 +2191,18 @@
             },
             "displayName": "BoundingVolume",
             "rid": "ri.VoxelMesh.boundingVolume",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VoxelMesh.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1986,24 +2269,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ipnsPath": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.VoxelMesh.isActive",
+            "displayName": "IpnsPath",
+            "rid": "ri.VoxelMesh.ipnsPath",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meshName": {
+          "meshCid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeshName",
-            "rid": "ri.VoxelMesh.meshName",
+            "displayName": "MeshCid",
+            "rid": "ri.VoxelMesh.meshCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VoxelMesh.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.VoxelMesh.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderReady": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RenderReady",
+            "rid": "ri.VoxelMesh.renderReady",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VoxelMesh.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2056,7 +2387,7 @@
     "VoxelNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2065,11 +2396,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostedPublications",
+          "apiName": "hostedMeshes",
           "cardinality": "MANY",
-          "displayName": "hostedPublications",
-          "linkTypeRid": "ri.VoxelNode.node-hosts-publication.PublicationRecord",
-          "objectTypeApiName": "PublicationRecord",
+          "displayName": "hostedMeshes",
+          "linkTypeRid": "ri.VoxelNode.node-hosts-mesh.VoxelMesh",
+          "objectTypeApiName": "VoxelMesh",
           "status": "ACTIVE"
         }
       ],
@@ -2077,7 +2408,7 @@
         "aliases": [],
         "apiName": "VoxelNode",
         "datasources": [],
-        "description": "A distributed IPFS node participating in the Voxelforge publication network.",
+        "description": "A node in the Voxelforge IPFS/IPNS network that stores and serves voxel content.",
         "displayName": "Voxel Node",
         "icon": {
           "color": "#2D72D2",
@@ -2087,6 +2418,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "active": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Active",
+            "rid": "ri.VoxelNode.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VoxelNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2147,36 +2502,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOnline": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsOnline",
-            "rid": "ri.VoxelNode.isOnline",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "joinedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "JoinedAt",
-            "rid": "ri.VoxelNode.joinedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "nodeAddress": {
+          "ipnsKey": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeAddress",
-            "rid": "ri.VoxelNode.nodeAddress",
+            "displayName": "IpnsKey",
+            "rid": "ri.VoxelNode.ipnsKey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "joinTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "JoinTimestamp",
+            "rid": "ri.VoxelNode.joinTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nodeCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeCid",
+            "rid": "ri.VoxelNode.nodeCid",
             "status": {
               "type": "active"
             },
@@ -2195,12 +2550,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storageCapacity": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "StorageCapacity",
-            "rid": "ri.VoxelNode.storageCapacity",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VoxelNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VoxelNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2237,54 +2604,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "voxelforgeOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "voxelforgeOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.voxelforge-ontology-to-repository-anchor.ActorIdentity",
+          "objectTypeApiName": "ActorIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "voxelforgeOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "voxelforgeOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.voxelforge-ontology-to-canonical-parent.ActorIdentity",
+          "objectTypeApiName": "ActorIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiVoxelforge",
-    "description": "Ontology for voxel-artifact lifecycle management across the Voxelforge platform, covering voxel meshes, render pipelines, IPFS/IPNS publication records, and ATProto actor identities.",
-    "displayName": "VoxelForge Artifact Ontology",
+    "description": "A Palantir Foundry ontology for the Voxelforge distributed voxel rendering and publication platform, governing actor identities, voxel meshes, render pipelines, contract test suites, and publication r",
+    "displayName": "VoxelForge Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-voxelforge-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

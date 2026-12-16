@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VoxelMesh } from './VoxelMesh.js';
+import type { RenderPipeline } from './RenderPipeline.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,39 @@ import type {
 
 export namespace ContractTestSuite {
   export type PropertyKeys =
+    | 'allPassed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'lastRunAt'
+    | 'lastRunTimestamp'
+    | 'ontologyVerificationState'
     | 'passRate'
+    | 'repositoryAnchorId'
     | 'suiteName'
     | 'testCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedMeshes: VoxelMesh.ObjectSet;
+    readonly validatedPipelines: RenderPipeline.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AllPassed'
+     */
+    readonly allPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +83,27 @@ export namespace ContractTestSuite {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'LastRunTimestamp'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly lastRunTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PassRate'
      */
     readonly passRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ContractTestSuite extends $ObjectTypeDefinition {
     strictProps: ContractTestSuite.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ContractTestSuite';
-    description: 'A Kotoba-based contract test suite validating the integrity and invariants of Voxelforge artifacts.';
+    description: 'A suite of contract tests that validate Voxelforge artifacts against governance rules before publication.';
     displayName: 'Contract Test Suite';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface ContractTestSuite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedMeshes: $ObjectMetadata.Link<VoxelMesh, true>;
+      validatedPipelines: $ObjectMetadata.Link<RenderPipeline, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AllPassed'
+       */
+      allPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +224,27 @@ export interface ContractTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'LastRunTimestamp'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastRunTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PassRate'
        */
       passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

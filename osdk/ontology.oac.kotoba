@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.voxelforgevoxelartifact.ontology
+(ontology cloud.itonami.voxelforgeontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-voxelforge")
-  (:iri-base "https://itonami.cloud/ns/voxelforge-voxel-artifact#")
+  (:iri-base "https://itonami.cloud/ns/voxelforge-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :voxelforge-voxel-artifact/VoxelMesh
+  (class :voxelforge-ontology/ActorIdentity
     (:extends [:kotoba/Resource])
-    (:implements [:voxelforge-voxel-artifact/DomainGovernedArtifact])
-    (:primary-key :voxelforge-voxel-artifact/entityId)
-    (:required [:voxelforge-voxel-artifact/entityId :voxelforge-voxel-artifact/meshName :voxelforge-voxel-artifact/voxelCount :voxelforge-voxel-artifact/boundingVolume :voxelforge-voxel-artifact/isActive])
-    (:invariant "voxelCount > 0 && boundingVolume > 0.0")
-    (:meaning "Enforces that a registered voxel mesh has a positive voxelCount and a valid boundingVolume before it can be submitted to a render pipeline."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :voxelforge-ontology/entityId)
+    (:required [:voxelforge-ontology/entityId :voxelforge-ontology/did :voxelforge-ontology/pdsEndpoint :voxelforge-ontology/enrollmentTimestamp])
+    (:invariant "Every publication record must be bound to at least one verified ContractTestSuite and at least one ActorIdentity with egressPermitted=true.")
+    (:meaning "governance"))
 
-  (class :voxelforge-voxel-artifact/RenderPipeline
+  (class :voxelforge-ontology/VoxelMesh
     (:extends [:kotoba/Resource])
-    (:implements [:voxelforge-voxel-artifact/DomainGovernedArtifact])
-    (:primary-key :voxelforge-voxel-artifact/entityId)
-    (:required [:voxelforge-voxel-artifact/entityId :voxelforge-voxel-artifact/pipelineName :voxelforge-voxel-artifact/frameworkTag :voxelforge-voxel-artifact/workerVersion :voxelforge-voxel-artifact/lastRunAt :voxelforge-voxel-artifact/isEnabled])
-    (:invariant "siteCid =~ /^bafy[a-z0-9]{52}$/ && ipnsKey =~ /^k51q[a-z0-9]{60}$/ && embedUrl =~ /^ipns:'/'//.+$/")
-    (:meaning "Guarantees that every publication record has a well-formed IPFS CID and IPNS key, and that the embed URL resolves to a valid IPNS path."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :voxelforge-ontology/entityId)
+    (:required [:voxelforge-ontology/entityId :voxelforge-ontology/meshCid :voxelforge-ontology/ipnsPath :voxelforge-ontology/voxelCount :voxelforge-ontology/boundingVolume :voxelforge-ontology/registrationTimestamp :voxelforge-ontology/renderReady])
+    (:invariant "A VoxelMesh cannot be processed by a RenderPipeline unless its registrationTimestamp precedes the pipeline's triggerTimestamp and renderRead")
+    (:meaning "integrity"))
 
-  (class :voxelforge-voxel-artifact/PublicationRecord
+  (class :voxelforge-ontology/VoxelNode
     (:extends [:kotoba/Resource])
-    (:implements [:voxelforge-voxel-artifact/DomainGovernedArtifact])
-    (:primary-key :voxelforge-voxel-artifact/entityId)
-    (:required [:voxelforge-voxel-artifact/entityId :voxelforge-voxel-artifact/siteCid :voxelforge-voxel-artifact/ipnsKey :voxelforge-voxel-artifact/embedUrl :voxelforge-voxel-artifact/publishedAt :voxelforge-voxel-artifact/isVerified])
-    (:invariant "isTrusted == false || (pdsUrl != null && authnUrl != null)")
-    (:meaning "Ensures that an actor identity is only marked as trusted after successful verification against the PDS and AuthN endpoints."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :voxelforge-ontology/entityId)
+    (:required [:voxelforge-ontology/entityId :voxelforge-ontology/nodeName :voxelforge-ontology/nodeCid :voxelforge-ontology/ipnsKey :voxelforge-ontology/joinTimestamp :voxelforge-ontology/active])
+    (:invariant "A PublicationRecord requires at least two active VoxelNodes (quorum) to be considered verified; single-node publications remain in provision")
+    (:meaning "consensus"))
 
-  (class :voxelforge-voxel-artifact/ActorIdentity
+  (class :voxelforge-ontology/RenderPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:voxelforge-voxel-artifact/DomainGovernedArtifact])
-    (:primary-key :voxelforge-voxel-artifact/entityId)
-    (:required [:voxelforge-voxel-artifact/entityId :voxelforge-voxel-artifact/actorDid :voxelforge-voxel-artifact/pdsUrl :voxelforge-voxel-artifact/authnUrl :voxelforge-voxel-artifact/registeredAt :voxelforge-voxel-artifact/isTrusted])
-    (:invariant "isOnline == true || hostedPublications.size == 0")
-    (:meaning "Requires that a voxel node must be online to participate in active publication hosting; offline nodes are excluded from the hosting set."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :voxelforge-ontology/entityId)
+    (:required [:voxelforge-ontology/entityId :voxelforge-ontology/pipelineVersion :voxelforge-ontology/triggerTimestamp :voxelforge-ontology/outputCid :voxelforge-ontology/completed])
+    (:invariant "A RenderPipeline with executionMode='VALIDATE_ONLY' must not produce an outputCid; only 'VALIDATE_AND_EXECUTE' pipelines may emit output art")
+    (:meaning "execution"))
 
-  (class :voxelforge-voxel-artifact/VoxelNode
+  (class :voxelforge-ontology/ContractTestSuite
     (:extends [:kotoba/Resource])
-    (:implements [:voxelforge-voxel-artifact/DomainGovernedArtifact])
-    (:primary-key :voxelforge-voxel-artifact/entityId)
-    (:required [:voxelforge-voxel-artifact/entityId :voxelforge-voxel-artifact/nodeName :voxelforge-voxel-artifact/nodeAddress :voxelforge-voxel-artifact/storageCapacity :voxelforge-voxel-artifact/joinedAt :voxelforge-voxel-artifact/isOnline])
-    (:invariant "isBlocking == false || passRate >= 1.0")
-    (:meaning "Prevents deployment when a blocking contract test suite has a pass rate below the acceptable threshold."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :voxelforge-ontology/entityId)
+    (:required [:voxelforge-ontology/entityId :voxelforge-ontology/suiteName :voxelforge-ontology/testCount :voxelforge-ontology/passRate :voxelforge-ontology/lastRunTimestamp :voxelforge-ontology/allPassed])
+    (:invariant "An ActorIdentity with egressPermitted=false must not be linked as ownerActor to any VoxelMesh that has a corresponding PublicationRecord wit")
+    (:meaning "security"))
 
-  (class :voxelforge-voxel-artifact/ContractTestSuite
+  (class :voxelforge-ontology/PublicationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:voxelforge-voxel-artifact/DomainGovernedArtifact])
-    (:primary-key :voxelforge-voxel-artifact/entityId)
-    (:required [:voxelforge-voxel-artifact/entityId :voxelforge-voxel-artifact/suiteName :voxelforge-voxel-artifact/testCount :voxelforge-voxel-artifact/passRate :voxelforge-voxel-artifact/lastRunAt :voxelforge-voxel-artifact/isBlocking])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :voxelforge-ontology/entityId)
+    (:required [:voxelforge-ontology/entityId :voxelforge-ontology/siteCid :voxelforge-ontology/ipnsKey :voxelforge-ontology/publishingNodes :voxelforge-ontology/publishTimestamp :voxelforge-ontology/verified])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A Kotoba-based contract test suite validating the integrity and invariants of Voxelforge artifacts."))
+    (:meaning "An immutable record of a published artifact on the Voxelforge network, binding CID, IPNS path, and publishing nodes."))
 
-  (relation :voxelforge-voxel-artifact/meshRenderedBy
-    (:from :voxelforge-voxel-artifact/VoxelMesh)
-    (:to :voxelforge-voxel-artifact/RenderPipeline)
-    (:foreign-key :voxelforge-voxel-artifact/entityId))
+  (relation :voxelforge-ontology/meshOwnedByActor
+    (:from :voxelforge-ontology/VoxelMesh)
+    (:to :voxelforge-ontology/ActorIdentity)
+    (:foreign-key :voxelforge-ontology/entityId))
 
-  (relation :voxelforge-voxel-artifact/pipelinePublishes
-    (:from :voxelforge-voxel-artifact/RenderPipeline)
-    (:to :voxelforge-voxel-artifact/PublicationRecord)
-    (:foreign-key :voxelforge-voxel-artifact/entityId))
+  (relation :voxelforge-ontology/nodeHostsMesh
+    (:from :voxelforge-ontology/VoxelNode)
+    (:to :voxelforge-ontology/VoxelMesh)
+    (:foreign-key :voxelforge-ontology/entityId))
 
-  (relation :voxelforge-voxel-artifact/publicationOwnedBy
-    (:from :voxelforge-voxel-artifact/PublicationRecord)
-    (:to :voxelforge-voxel-artifact/ActorIdentity)
-    (:foreign-key :voxelforge-voxel-artifact/entityId))
+  (relation :voxelforge-ontology/pipelineProcessesMesh
+    (:from :voxelforge-ontology/RenderPipeline)
+    (:to :voxelforge-ontology/VoxelMesh)
+    (:foreign-key :voxelforge-ontology/entityId))
 
-  (relation :voxelforge-voxel-artifact/nodeHostsPublication
-    (:from :voxelforge-voxel-artifact/VoxelNode)
-    (:to :voxelforge-voxel-artifact/PublicationRecord)
-    (:foreign-key :voxelforge-voxel-artifact/entityId))
+  (relation :voxelforge-ontology/publicationBindsMesh
+    (:from :voxelforge-ontology/PublicationRecord)
+    (:to :voxelforge-ontology/VoxelMesh)
+    (:foreign-key :voxelforge-ontology/entityId))
 
-  (relation :voxelforge-voxel-artifact/suiteValidatesMesh
-    (:from :voxelforge-voxel-artifact/ContractTestSuite)
-    (:to :voxelforge-voxel-artifact/VoxelMesh)
-    (:foreign-key :voxelforge-voxel-artifact/entityId))
+  (relation :voxelforge-ontology/suiteValidatesPipeline
+    (:from :voxelforge-ontology/ContractTestSuite)
+    (:to :voxelforge-ontology/RenderPipeline)
+    (:foreign-key :voxelforge-ontology/entityId))
 
-  (action :voxelforge-voxel-artifact/register-voxel-mesh
-    (:target :voxelforge-voxel-artifact/VoxelMesh)
+  (cross-relation :voxelforge-ontology/voxelforgeOntologyToRepositoryAnchor
+    (:from :voxelforge-ontology/ActorIdentity)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :voxelforge-ontology/repositoryAnchorId))
+
+  (cross-relation :voxelforge-ontology/voxelforgeOntologyToCanonicalParent
+    (:from :voxelforge-ontology/ActorIdentity)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :voxelforge-ontology/canonicalTargetId))
+
+  (action :voxelforge-ontology/enroll-actor-identity
+    (:target :voxelforge-ontology/ActorIdentity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new voxel mesh artifact into the Voxelforge ontology with initial metadata and activation status."))
+    (:meaning "Registers a new actor into the Voxelforge network by assigning a DID, PDS endpoint, and initial egress posture."))
 
-  (action :voxelforge-voxel-artifact/trigger-render-pipeline
-    (:target :voxelforge-voxel-artifact/RenderPipeline)
+  (action :voxelforge-ontology/register-voxel-mesh
+    (:target :voxelforge-ontology/VoxelMesh)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates execution of a render pipeline, updating the lastRunAt timestamp and processing associated voxel meshes."))
+    (:meaning "Registers a new voxel mesh artifact on the network, computing its CID and initial render-readiness status."))
 
-  (action :voxelforge-voxel-artifact/publish-artifact-record
-    (:target :voxelforge-voxel-artifact/PublicationRecord)
+  (action :voxelforge-ontology/join-voxel-network
+    (:target :voxelforge-ontology/VoxelNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates or updates a publication record with IPFS CID, IPNS key, and embed URL for a rendered artifact."))
+    (:meaning "Admits a new node into the Voxelforge IPFS/IPNS network, assigning an IPNS key and activation status."))
 
-  (action :voxelforge-voxel-artifact/enroll-actor-identity
-    (:target :voxelforge-voxel-artifact/ActorIdentity)
+  (action :voxelforge-ontology/trigger-render-pipeline
+    (:target :voxelforge-ontology/RenderPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new ATProto actor identity (DID) with associated PDS and authentication endpoints."))
+    (:meaning "Initiates a render pipeline run against a registered voxel mesh, respecting the governed execution mode."))
 
-  (action :voxelforge-voxel-artifact/join-voxel-network
-    (:target :voxelforge-voxel-artifact/VoxelNode)
+  (action :voxelforge-ontology/run-contract-suite
+    (:target :voxelforge-ontology/ContractTestSuite)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Adds a new IPFS node to the Voxelforge distributed publication network with capacity and address metadata."))
+    (:meaning "Executes all contract tests in the suite against the current pipeline state, updating pass rate and all-passed flag."))
 
-  (action :voxelforge-voxel-artifact/run-contract-suite
-    (:target :voxelforge-voxel-artifact/ContractTestSuite)
+  (action :voxelforge-ontology/publish-artifact-record
+    (:target :voxelforge-ontology/PublicationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Executes a Kotoba contract test suite against the current state of voxel meshes and updates the pass rate."))
+    (:meaning "Creates an immutable publication record binding a mesh CID to an IPNS path and the set of publishing nodes."))
 
 )

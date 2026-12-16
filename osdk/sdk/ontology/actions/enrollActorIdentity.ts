@@ -11,16 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enrollActorIdentity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorDid: {
-      displayName: 'ActorDid';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    authnUrl: {
-      displayName: 'AuthnUrl';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,11 +23,23 @@ export namespace enrollActorIdentity {
       nullable: false;
       type: 'timestamp';
     };
+    did: {
+      displayName: 'Did';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    enrollmentTimestamp: {
+      displayName: 'EnrollmentTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,23 +59,23 @@ export namespace enrollActorIdentity {
       nullable: false;
       type: 'string';
     };
-    isTrusted: {
-      displayName: 'IsTrusted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    pdsUrl: {
-      displayName: 'PdsUrl';
+    pdsEndpoint: {
+      displayName: 'PdsEndpoint';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +92,18 @@ export namespace enrollActorIdentity {
   };
 
   /**
-   * Registers a new ATProto actor identity (DID) with associated PDS and authentication endpoints.
+   * Registers a new actor into the Voxelforge network by assigning a DID, PDS endpoint, and initial egress posture.
    */
   export interface Params {
-    readonly actorDid: ActionParam.PrimitiveType<'string'>;
-
-    readonly authnUrl: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly did: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly enrollmentTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +111,11 @@ export namespace enrollActorIdentity {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTrusted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pdsUrl: ActionParam.PrimitiveType<'string'>;
+    readonly pdsEndpoint: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace enrollActorIdentity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new ATProto actor identity (DID) with associated PDS and authentication endpoints.
+     * Registers a new actor into the Voxelforge network by assigning a DID, PDS endpoint, and initial egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enrollActorIdentity.Params,
@@ -132,29 +140,30 @@ export namespace enrollActorIdentity {
 }
 
 /**
- * Registers a new ATProto actor identity (DID) with associated PDS and authentication endpoints.
+ * Registers a new actor into the Voxelforge network by assigning a DID, PDS endpoint, and initial egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorDid
- * @param {ActionParam.PrimitiveType<"string">} authnUrl
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} did
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} enrollmentTimestamp
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isTrusted]
- * @param {ActionParam.PrimitiveType<"string">} pdsUrl
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pdsEndpoint
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enrollActorIdentity extends ActionDefinition<enrollActorIdentity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enrollActorIdentity';
-    description: 'Registers a new ATProto actor identity (DID) with associated PDS and authentication endpoints.';
+    description: 'Registers a new actor into the Voxelforge network by assigning a DID, PDS endpoint, and initial egress posture.';
     displayName: 'Enroll Actor Identity';
     modifiedEntities: {
       ActorIdentity: {
